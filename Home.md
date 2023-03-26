@@ -1,1 +1,1 @@
-Welcome to the 30237_MP wiki!
+Welcome to the Multiprocesadores wiki!
