@@ -27,7 +27,7 @@ Se proporciona el código C++ que implementa este cálculo de **π**. En concret
 ```shell
 git clone https://github.com/universidad-zaragoza/Multiprocesadores.git
 ```
-En esta práctica 5, el material lo encontraréis en el directorio p5.
+En esta práctica 5, el material para la primera parte lo encontraréis en el directorio ```p5/pi```.
 
 # 2. Análisis de las dependencias del código
 
@@ -50,7 +50,7 @@ void main(int argc, char *argv){
 }
 ```
 
-Analiza las dependencias de este código con especial enfasis en las sentencias S1 y S2.
+Analiza las dependencias de este código con especial énfasis en las sentencias S1 y S2.
 
 # 3. Ejecución secuencial
 
@@ -424,6 +424,13 @@ La planificación de iteraciones puede controlarse mediante la orden `schedule` 
 Compara los tiempos de ejecución obtenidos con las distintas estrategias de planificación y saca conclusiones de
 dicha comparación.
 
+# 5. Multiplicación de matrices
+
+En el directorio ´´´p5/matmul´´´ se proporciona un código para la multiplicación de matrices. Una primera versión secuencial, una segunda versión recursiva que particiona la multiplicación de matrices en bloques más pequeños, y una tercera versión paralela incompleta en la que faltan añadir las directivas OpenMP para su paralelización. Por favor, completa esta última versión. Ejercicio:
+* Estudia el impacto del tamaño de la matriz y número de threads en el rendimiento de la versión paralela.
+* Haz un estudio comparativo del rendimiento de las tres versiones: secuencial, recursivo y paralelo.
+
+# 6. Optativo
 ***(Optativo)*** Cálculo de aceleraciones en otros sistemas
 * Si tienes un procesador con varios núcleos (Dual-Core, Quad-Core, Hexa-Core . . . de Intel o AMD), puedes repetir
 la práctica con dicho sistema. Para ello necesitarás un compilador que soporte las directivas OpenMP (gcc, icc).
