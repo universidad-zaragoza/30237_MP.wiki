@@ -126,7 +126,11 @@ _mutex_release:
 
 ***Cuestión:*** ¿Se entera el Sistema Operativo de que el procesador está en modo bajo consumo?
 
-#5. Bibliografía
+# 5. C++ Modelo de memoria (opcional)
+
+Consulta el siguiente enlace para leer el modelo de memoria que expone C++: <https://en.cppreference.com/w/c/atomic/memory_order>. Podrías hacer una tabla resúmen en la qué muestres qué instrucciones pueden sobrepasar el límite en torno a una primitiva de sincronización de C++ (p.e. lock, unlock, atomics, ...)
+
+# 6. Bibliografía
 
 <a id="1">[1]</a> C/C++ mapping to processors: <https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html>
 
