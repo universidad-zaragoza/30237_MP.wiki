@@ -248,7 +248,17 @@ int main() {
 
 Una región paralela OpenMP puede estar anidada dentro de otra región paralela (por ejemplo, la segunda región paralela de la Figura 1). Si el paralelismo anidado está deshabilitado, entonces el nuevo equipo de threads creado por un thread que se encuentra con una directiva parallel dentro de una región paralela se compone sólo por ese mismo thread. Si el paralelismo anidado está habilitado, entonces el nuevo equipo puede componerse por más de un thread.
 
-La biblioteca de ejecución de OpenMP mantiene una reserva de threads, _thread pool_, que pueden convertirse en threads de un equipo en regiones paralelas. Cuando un thread se encuentra con una directiva parallel y necesita crear un equipo de threads, busca en la citada reserva y se hace con threads ociosos, _idle_, que se convierten en trabajadores del equipo. El thread maestro puede obtener menos threads de los que necesita en caso de que no haya suficientes. Cuando el equipo de threads finaliza la ejecución de la sección paralela, los threads trabajadores vuelven a la reserva de threads.
+La biblioteca de ejecución de OpenMP, o mejor dicho, el *runtime* de OpenMP, mantiene una reserva de *threads*, denominada *thread pool*, cuyos elementos pueden convertirse en *threads* de un equipo en regiones paralelas.  
+
+Este *thread pool* es gestionado automáticamente por la biblioteca de OpenMP, y el usuario tiene un control limitado sobre él.  
+
+Cuando un *thread* en ejecución se encuentra con una directiva `parallel` y necesita crear un equipo de *threads*, busca en la citada reserva (*thread pool*) y toma *threads* ociosos (*idle*), que se convierten en trabajadores del equipo.  
+
+El número de *threads* que se crean corresponde con el definido por `OMP_NUM_THREADS`, `omp_set_num_threads(int)` o la cláusula `num_threads`.  
+
+El *thread* maestro puede obtener menos *threads* de los que necesita en caso de que no haya suficientes disponibles en el *thread pool*.  
+
+Cuando el equipo de *threads* finaliza la ejecución de la región paralela, los *threads* trabajadores vuelven a la reserva de *threads*.
 
 El programa nested.cpp muestra un ejemplo de paralelismo anidado. Compila y ejecuta este programa. Analiza su salida sabiendo que, por defecto, el paralelismo anidado está deshabilitado. Puede activarse cambiando el valor de la variable de entorno OMP_MAX_ACTIVE_LEVELS a un valor positivo mayor que 1. Esta variable limita el número maximo operaciones de paralelismo anidado permitidas (Especificación OpenMP. Sección 6.8 [[5]](#5)). Anteriormente esta característica estaba controlada por la variable de entorno OMP_NESTED. Y aunque el manual la califica como obsoleta, en la implementación de OpenMP de `pilgor` debe estar activa a `true` para que el paralelismo anidado esté habilitado. Se proponen los siguientes comandos:
 
