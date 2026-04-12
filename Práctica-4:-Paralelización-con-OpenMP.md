@@ -169,8 +169,6 @@ pilgor:~/ ./compnoomp.sh parallel
 ```
 Ejecuta esta versión del código y observa la salida.
 
-Una aproximación diferente para controlar el número de threads que se despliegan en las regiones paralelas es utilizar la función omp_set_num_threads(int) o la cláusula num_threads en una directiva. En el segundo caso, num_threads es una cláusula que se añade a una directiva y que limita el número de threads en el ámbito de dicha directiva. En el primer caso, se limita el número de threads que se utilizarán en las subsiguientes regiones parallel que no especifiquen lo contrario mediante una cláusula num_threads.
-
 ### 3.3.1 Funciones de biblioteca OpenMP
 El código parallel.cpp ilustra otro uso de la directiva parallel y el empleo de funciones de biblioteca OpenMP para obtener información de los threads en tiempo de ejecución. Compila parallel.c(compc.sh) y ejecútalo con distintos valores de OMP_NUM_THREADS. Observa y analiza la salida.
 
@@ -197,6 +195,54 @@ int main(void){
 ```
 
 El programa parallelmal.cpp es una variante de este programa que muestra el efecto de definir la variable i como compartida.
+
+Una aproximación diferente para controlar el número de threads que se despliegan en las regiones paralelas es utilizar la función omp_set_num_threads(int) o la cláusula num_threads en una directiva. En el segundo caso, num_threads es una cláusula que se añade a una directiva y que limita el número de threads en el ámbito de dicha directiva. En el primer caso, se limita el número de threads que se utilizarán en las subsiguientes regiones parallel que no especifiquen lo contrario mediante una cláusula num_threads. A continuación se muestra un ejemplo donde se puede ver el uso de ambas:
+
+```cpp
+#include <iostream>
+#include <omp.h>
+
+int main() {
+
+    // Establece 4 threads para las regiones parallel siguientes
+    omp_set_num_threads(4);
+
+    std::cout << "Region paralela 1 (usa omp_set_num_threads):\n";
+
+    #pragma omp parallel
+    {
+        int id = omp_get_thread_num();
+        int nthreads = omp_get_num_threads();
+
+        std::cout << "Hola desde thread " << id << " de " << nthreads << std::endl;
+    }
+
+
+    std::cout << "\nRegion paralela 2 (usa num_threads):\n";
+
+    // Sobrescribe el número de threads con num_threads(2)
+    #pragma omp parallel num_threads(2)
+    {
+        int id = omp_get_thread_num();
+        int nthreads = omp_get_num_threads();
+
+        std::cout << "Hola desde thread " << id << " de " << nthreads << std::endl;
+    }
+
+    std::cout << "\nRegion paralela 3 (vuelve a usar omp_set_num_threads):\n";
+
+    // Vuelve a usar 4 threads (valor establecido antes)
+    #pragma omp parallel
+    {
+        int id = omp_get_thread_num();
+        int nthreads = omp_get_num_threads();
+
+        std::cout << "Hola desde thread "  << id << " de " << nthreads << std::endl;
+    }
+
+    return 0;
+}
+```
 
 ### 3.3.2 Paralelismo anidado
 
