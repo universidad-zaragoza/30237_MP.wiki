@@ -169,6 +169,8 @@ pilgor:~/ ./compnoomp.sh parallel
 ```
 Ejecuta esta versión del código y observa la salida.
 
+Una aproximación diferente para controlar el número de threads que se despliegan en las regiones paralelas es utilizar la función omp_set_num_threads(int) o la cláusula num_threads en una directiva. En el segundo caso, num_threads es una cláusula que se añade a una directiva y que limita el número de threads en el ámbito de dicha directiva. En el primer caso, se limita el número de threads que se utilizarán en las subsiguientes regiones parallel que no especifiquen lo contrario mediante una cláusula num_threads.
+
 ### 3.3.1 Funciones de biblioteca OpenMP
 El código parallel.cpp ilustra otro uso de la directiva parallel y el empleo de funciones de biblioteca OpenMP para obtener información de los threads en tiempo de ejecución. Compila parallel.c(compc.sh) y ejecútalo con distintos valores de OMP_NUM_THREADS. Observa y analiza la salida.
 
