@@ -146,7 +146,7 @@ pilgor:~/ ./compomp.sh parallel
 ```
 
 
-El número máximo de threads que van a ejecutar un programa compilado para ejecución paralela con OpenMP se controla con la variable de entorno OMP_NUM_THREADS (Especificación OpenMP. Sección 6.2 [[5]](#5)). Su valor por defecto suele ser 1, o incluso, sin definir. Las siguientes líneas muestran cómo cambiar el valor de la variable OMP_NUM_THREADS a 2 desde bash, ksh y csh:
+El número máximo de threads que van a ejecutar las regiones paralelas (```parallel```) en un programa compilado para su ejecución con directivas OpenMP se controla con la variable de entorno OMP_NUM_THREADS (Especificación OpenMP. Sección 6.2 [[5]](#5)). Su valor por defecto suele ser 1, o incluso, sin definir. Las siguientes líneas muestran cómo cambiar el valor de la variable OMP_NUM_THREADS a 2 desde bash, ksh y csh:
 
 ```shell
 $ export OMP_NUM_THREADS=2 # bash/ksh syntax
