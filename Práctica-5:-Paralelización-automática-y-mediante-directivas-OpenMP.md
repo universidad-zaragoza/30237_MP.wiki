@@ -433,7 +433,7 @@ Tareas:
 * Analiza el código presentado en `MMmult.cpp` de las tres versiones de código. Presta atención a cómo se recorren cada una de las matrices.
 * Busca información sobre la directiva _task_ de OpenMP. Analiza el ejemplo de código que hay a continacion que puedes encontrar en el fichero `task.cpp`.
 
-```
+```cpp
 #include <iostream>
 #include <omp.h>
 
