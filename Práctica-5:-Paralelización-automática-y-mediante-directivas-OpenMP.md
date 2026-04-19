@@ -412,7 +412,7 @@ Ejecuta el programa utilizando 1, 2, 4, 8, 16 y 32 threads. A partir de los tiem
 en MFLOPS alcanzado en cada ejecución y las aceleraciones (speedups) respecto a la ejecución de este código con 1
 procesador.
 
-# 5. Planificación de iteraciones
+## 4.3 Planificación de iteraciones
 
 La planificación de iteraciones puede controlarse mediante la orden `schedule` que se utiliza junto con la directiva
 `omp for`. Ejecuta el programa anterior con las siguientes estrategias de asignación de iteraciones a threads (sólo para
