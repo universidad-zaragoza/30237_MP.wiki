@@ -426,13 +426,13 @@ dicha comparación.
 
 # 5. Multiplicación de matrices
 
-En el directorio ´´´p5/matmul´´´ se proporciona un código para la multiplicación de matrices. Una primera versión secuencial, una segunda versión recursiva que particiona la multiplicación de matrices en bloques más pequeños, y una tercera versión que se puede utilizar para implementar una versión paralela OpenMP. El objetivo de este ejercicio es completar esta última versión y responder algunas de las cuestiones que realizamos a continuación.
+En el directorio `p5/matmul` se proporciona un código para la multiplicación de matrices. Una primera versión secuencial, una segunda versión recursiva que particiona la multiplicación de matrices en bloques más pequeños, y una tercera versión que se puede utilizar para implementar una versión paralela OpenMP. El objetivo de este ejercicio es completar esta última versión y responder algunas de las cuestiones que realizamos a continuación.
 
 Tareas:
 * Analiza el código presentado en ´´´MMmult.cpp´´´ de las tres versiones de código. Presta atención a cómo se recorren cada una de las matrices.
 * Busca información sobre la directiva _task_ de OpenMP. Analiza el ejemplo de código que hay a continacion que puedes encontrar en el fichero ´´´task.cpp´´´
 
-´´´cpp
+```
 #include <iostream>
 #include <omp.h>
 
