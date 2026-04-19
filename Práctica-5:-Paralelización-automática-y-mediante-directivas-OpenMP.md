@@ -472,13 +472,13 @@ int main() {
 }
 ```
 
-Cuestiones sobre el fichero ´´´task.cpp´´´. ¿Para qué sirve la directiva taskwait y single en este ejemplo? ¿Qué diferencias hay entre la directiva sections y task de OpenMP?
+Cuestiones sobre el fichero `task.cpp`. ¿Para qué sirve la directiva taskwait y single en este ejemplo? ¿Qué diferencias hay entre la directiva sections y task de OpenMP?
 
-Cuestiones sobre el fihero ´´´MMmult.cpp´´´.
+Cuestiones sobre el fihero `MMmult.cpp`.
 * ¿Para qué sirve la macro GRAIN? ¿Qué efecto puede tener sobre la concurrencia y la sobrecarga de este programa?  
 * En la versión secuencial del algoritmo, el recorrido de los bucles es i-j-k. ¿habría algún problema en que el recorrido fuese i-k-j (_loop permutation_)? ¿habría alguna mejora en el rendimiento? ¿cuál?
 
-Sobre la veresión paralela de ´´´MMmult.cpp´´´:
+Sobre la veresión paralela de `MMmult.cpp`:
 * Estudia el impacto del tamaño de la matriz y número de threads en el rendimiento de la versión paralela.
 * Haz un estudio comparativo del rendimiento de las tres versiones: secuencial, recursivo y paralelo.
 
