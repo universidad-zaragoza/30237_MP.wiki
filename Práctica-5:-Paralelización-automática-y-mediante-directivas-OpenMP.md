@@ -469,7 +469,7 @@ int main() {
     }
     return 0;
 }
-´´´
+```
 
 Cuestiones sobre el fichero ´´´task.cpp´´´. ¿Para qué sirve la directiva taskwait y single en este ejemplo? ¿Qué diferencias hay entre la directiva sections y task de OpenMP?
 
