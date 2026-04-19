@@ -426,7 +426,58 @@ dicha comparación.
 
 # 5. Multiplicación de matrices
 
-En el directorio ´´´p5/matmul´´´ se proporciona un código para la multiplicación de matrices. Una primera versión secuencial, una segunda versión recursiva que particiona la multiplicación de matrices en bloques más pequeños, y una tercera versión paralela incompleta en la que faltan añadir las directivas OpenMP para su paralelización. Por favor, completa esta última versión. Ejercicio:
+En el directorio ´´´p5/matmul´´´ se proporciona un código para la multiplicación de matrices. Una primera versión secuencial, una segunda versión recursiva que particiona la multiplicación de matrices en bloques más pequeños, y una tercera versión que se puede utilizar para implementar una versión paralela OpenMP. El objetivo de este ejercicio es completar esta última versión y responder algunas de las cuestiones que realizamos a continuación.
+
+Tareas:
+* Analiza el código presentado en ´´´MMmult.cpp´´´ de las tres versiones de código. Presta atención a cómo se recorren cada una de las matrices.
+* Busca información sobre la directiva _task_ de OpenMP. Analiza el ejemplo de código que hay a continacion que puedes encontrar en el fichero ´´´task.cpp´´´
+
+´´´cpp
+#include <iostream>
+#include <omp.h>
+
+void trabajo(int id) {
+
+   std::cout << "Inicio tarea " << id << " en thread " << omp_get_thread_num() << std::endl;
+        
+   // Simular trabajo
+   for (volatile int i = 0; i < 100000000; i++);
+   
+   std::cout << "Fin tarea " << id << " en thread " << omp_get_thread_num() << std::endl;
+}
+ 
+int main() {
+    #pragma omp parallel
+    {
+        #pragma omp single   // ???
+        {
+        std::cout << "Creando tareas...\n";
+
+        #pragma omp task
+        trabajo(1);
+
+        #pragma omp task
+        trabajo(2);
+
+        #pragma omp task
+        trabajo(3);
+
+        #pragma omp taskwait
+
+        std::cout << "Todas las tareas han finalizado\n";
+        }
+    }
+    return 0;
+}
+´´´
+
+Cuestiones sobre el fichero ´´´task.cpp´´´. ¿Para qué sirve la directiva taskwait y single en este ejemplo? ¿Qué diferencias hay entre la directiva sections y task de OpenMP?
+
+Cuestiones sobre el fihero ´´´MMmult.cpp´´´.
+* ¿Para qué sirve la macro GRAIN? ¿Qué efecto puede tener sobre la concurrencia y la sobrecarga de este programa?  
+* En la versión secuencial del algoritmo, el recorrido de los bucles es i-j-k. ¿habría algún problema en que el recorrido fuese i-k-j (_loop permutation_)? ¿habría alguna mejora en el rendimiento? ¿cuál?
+
+Sobre la veresión paralela de ´´´MMmult.cpp´´´:
 * Estudia el impacto del tamaño de la matriz y número de threads en el rendimiento de la versión paralela.
 * Haz un estudio comparativo del rendimiento de las tres versiones: secuencial, recursivo y paralelo.
 
