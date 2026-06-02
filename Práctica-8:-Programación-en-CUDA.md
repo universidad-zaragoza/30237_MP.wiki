@@ -56,7 +56,7 @@ Abrid el fichero fuente y analizad el contenido. Contamos con dos funciones, mai
 *Pregunta*. ¿Para qué sirve la función ```cudaDeviceSynchronize()```? ¿qué ocurre si comentamos dicha linea? ¿por qué?
 
 
-Para compilar este fuente, utilizad el siguiente comando: ```$prompt> nvcc hola_mundo.cu -o hola.bin```
+Para compilar este fuente, utilizad el siguiente comando: ```$prompt> nvcc -gencode arch=compute_86,code=sm_86 hola_mundo.cu -o hola.bin```
 
 # Escribiendo código CUDA: Suma de Vectores
 
