@@ -103,7 +103,7 @@ int main(){
 Para realizar la conversión del código anterior a cuda, seguiremos los siguientes pasos:
 1. Copia de ese mismo fichero a uno con el mismo nombre y extensión ```.cu```
 2. Cambiamos la declaración de la función ```vector_add``` y la invocación desde main.
-    *Añadimos la palabra clave ```__global__``` delante de void. De este modo haremos visible al compilador ```nvcc``` qué código del fichero fuente debe ser compilado para la GPU. El código que se ejecuta en la GPU también recibe el nombre de *kernel* de cálculo. En segundo lugar, se explicitan qué datos (parámetros) va a necesitar a través de la declaración de la función. Y finalmente, define un punto de entrada para la ejecución en la GPU. 
+   * Añadimos la palabra clave ```__global__``` delante de void. De este modo haremos visible al compilador ```nvcc``` qué código del fichero fuente debe ser compilado para la GPU. El código que se ejecuta en la GPU también recibe el nombre de *kernel* de cálculo. En segundo lugar, se explicitan qué datos (parámetros) va a necesitar a través de la declaración de la función. Y finalmente, define un punto de entrada para la ejecución en la GPU. 
 
 ```cuda
 __global__ void vector_add(float *out, float *a, float *b, long int n) {
@@ -113,7 +113,7 @@ __global__ void vector_add(float *out, float *a, float *b, long int n) {
 }
 ```
 
-    *Invocación a función. Desde el programa principal, función ```main()```, debemos indicar cuando queremos iniciar la ejecución de la función kernel (vector_add) en la GPU. Debemos explicitar los argumentos de la función para que identifique de dónde debe leer los datos de entrada y dónde debe escribir los resultados, así como parámetros para configurar la ejecución del propio kernel. El lanzamiento o inicio del kernel es una orden o *command* que será enviado a una cola de comandos de la GPU. Allí, las ordenes deben esperar en orden FIFO (modo por defecto) a que la GPU pueda atenderlas. Para evitar penalizar el progreso del hilo de ejecución en el *host*, la invocación del kernel es una orden asíncrona. Es decir, el hilo host puede haber rebasado la sentencia que encola el comando de invocación de kernel, pero eso no implica que el kernel haya finalizado, se este ejecutando, o que ni siquiera la ejecución del mismo se haya iniciado. A continuación se muestra cómo se invoca el kernel desde la función main:
+   * Invocación a función(*kernel*). Desde el programa principal, función ```main()```, debemos indicar cuando queremos iniciar la ejecución de la función kernel (vector_add) en la GPU. Debemos explicitar los argumentos de la función para que identifique de dónde debe leer los datos de entrada y dónde debe escribir los resultados, así como parámetros para configurar la ejecución del propio kernel. El lanzamiento o inicio del kernel es una orden o *command* que será enviado a una cola de comandos de la GPU. Allí, las ordenes deben esperar en orden FIFO (modo por defecto) a que la GPU pueda atenderlas. Para evitar penalizar el progreso del hilo de ejecución en el *host*, la invocación del kernel es una orden asíncrona. Es decir, el hilo host puede haber rebasado la sentencia que encola el comando de invocación de kernel, pero eso no implica que el kernel haya finalizado, se este ejecutando, o que ni siquiera la ejecución del mismo se haya iniciado. A continuación se muestra cómo se invoca el kernel desde la función main:
 
 ```cuda
     vector_add<<<1,1>>>(out, a, b, N);
@@ -121,7 +121,7 @@ __global__ void vector_add(float *out, float *a, float *b, long int n) {
 
 ## Segundo Paso: Espacio de memoria en la GPU y transferencias de datos entre el Host y Device 
 
-3. Esta función trabaja con vectores de floats. Recordemos que host y device tienen espacios de direccionamiento **distintos** [^1], con lo cual, se hace necesario reservar memoria en la GPU para pode utilizar los vectores ```a, b y c```. Los ```malloc()``` que hay actualmente en el código sólo reservan memoria en el espacio de memoria de la CPU. Para reservar memoria en la GPU utilizaremos ```cudaMalloc()```.
+3. Esta función trabaja con vectores de floats. Recordemos que host y device tienen espacios de direccionamiento **distintos** [^1], con lo cual, se hace necesario reservar memoria en la GPU para poder utilizar los vectores ```a, b y c```. Los ```malloc()``` que hay actualmente en el código sólo reservan memoria en el espacio de memoria de la CPU. Para reservar memoria en la GPU utilizaremos ```cudaMalloc()```.
 
 [^1]: En el caso de aceleradores discretos, a través de bus PCIe, los módulos de memoria son físicamente independientes. Por el contrario, en aceleradores integrados en el mismo chip, los módulos de memoria son compartidos pero utilizan espacios de direccionamiento distintos.
 
@@ -182,7 +182,7 @@ La segunda opción es utilizar los eventos de cuda. Estos eventos pueden encolar
     cudaEventElapsedTime(&milliseconds, start, stop);
 ```
 
-*Tarea*. Comparar estos resultados con los obtenidos en el resto del versiones: secuencial y paralela.
+*Tarea*. Comparar estos resultados con los obtenidos en el resto del versiones: secuencial y paralela. ¿el tiempo de ejecución es el esperado? ¿qué crees que está pasando? (--> Siguiente apartado)
 
 También hay otras herramientas a las que le podéis echar un vistazo como ```time```, ```nvidia-smi```o ```ncu```.
 
@@ -202,15 +202,15 @@ __global__ void vector_add(float *out, float *a, float *b, long int n) {
 ```
 Esto quiere decir que, hasta ahora, se ha estado ejecutando un sólo hilo que se ha encargado de ejecutar todo el trabajo.
 
-La estrategia de paralelización en CUDA consiste en crear un conjunto de threads (muchos) y que cada uno de ellos ejecute la misma función kernel. En el caso anterior, ```<<<1,1>>>```, sólo se crea un hilo en la GPU que se encarga de ejecutar todo el trabajo del bucle. Este parámetro de invocación ```<<<M,T>>>``` ayuda a estructurar la cantidad masiva de threads que se crean por el runtime de CUDA. El parámetro M indica en cuantos paquetes de threads se van a crear, por otro lado, el parámetro T indica cuantos threads hay en cada uno de esos paquetes. Así pues, el total de threads planificados es MxT.
+La estrategia de paralelización en CUDA consiste en crear un conjunto de threads (muchos) y que cada uno de ellos ejecute la misma función kernel. En el caso anterior, ```<<<1,1>>>```, sólo se crea un hilo en la GPU que se encarga de ejecutar todo el trabajo del bucle. Este parámetro de invocación ```<<<M,T>>>``` ayuda a estructurar la cantidad masiva de threads que se crean por el runtime de CUDA. El parámetro *M* indica en cuantos paquetes o *bloques* de threads se van a crear, por otro lado, el parámetro T indica cuantos threads hay en cada uno de esos paquetes o bloques. Así pues, el total de threads planificados es MxT.
 
-Cada uno de los múltiples hilos que ejecuta la función kernel puede identificarse para adaptar la ejecución de cada hilo a una región del espacio de trabajo que requiere el problema. Las variables que podemos utilizar dentro del kernel para idientifir cada hilo son los siguientes:
+Cada uno de los múltiples (*MxT*) hilos que ejecuta la función kernel puede identificarse para adaptar la ejecución de cada hilo a una región del espacio de trabajo que requiere el problema. Las variables que podemos utilizar dentro del kernel para identificar cada hilo son los siguientes:
 * ```threadIdx.x``` contiene el índice del hilo dentro del bloque
 * ```blockDim.x``` contiene el número de hilos que hay dentro de cada bloque
 * ```blockIdx.x``` contiene el índice del bloque al que pertenece el hilo
 * ```gridDim.x``` contiene el número de bloques en total
 
-La estrategia de paralelización para el problema va a consistir en crear un hilo por cada una de las componentes del los vectores, es decir, un total de ```N``` threads. Vamos a tomar seleccionar un tamaño de 512 hilos en cada uno de los bloques. Así pues, podemos utilizar la siguiente invocación para lanzar el kernel:
+La estrategia de paralelización para el problema va a consistir en crear un hilo por cada una de las componentes del los vectores, es decir, un total de ```N``` threads (iteraciones del bucle secuencial). Vamos a tomar seleccionar un tamaño de 512 hilos en cada uno de los bloques. Así pues, podemos utilizar la siguiente invocación para lanzar el kernel:
 ```cuda
     // Asumiremos que N es división entera de 512
     int block_size = 512;
